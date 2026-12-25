@@ -1,1 +1,36 @@
 <!-- ===== WEBSITE AD POPUP - START ===== -->
+<!-- Popup Ad Start -->
+<div id="adPopup" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;align-items:center;justify-content:center;padding:15px;">
+  <div style="position:relative;max-width:420px;width:100%;background:#fff;border-radius:16px;overflow:hidden;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.4);">
+    
+    <button onclick="closeAd()" style="position:absolute;top:10px;right:10px;z-index:2;background:rgba(0,0,0,.65);color:#fff;border:none;padding:7px 14px;border-radius:20px;cursor:pointer;font-weight:bold;">Skip ✕</button>
+
+    <img src="POST-IMAGE-LINK-EKA-METHANATA-DANNA" alt="Chinese Language Classes" style="width:100%;display:block;">
+
+    <div style="padding:15px;">
+      <a href="https://www.facebook.com/share/1FgTamrdix/" target="_blank" style="display:block;background:#d92323;color:#fff;text-decoration:none;padding:14px;border-radius:10px;font-size:18px;font-weight:bold;">
+        වැඩි විස්තර බලන්න 👉
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+  if (!sessionStorage.getItem('adShown')) {
+    setTimeout(function() {
+      document.getElementById('adPopup').style.display = 'flex';
+    }, 1000);
+  }
+});
+
+function closeAd() {
+  document.getElementById('adPopup').style.display = 'none';
+  sessionStorage.setItem('adShown', 'yes');
+}
+
+document.getElementById('adPopup').addEventListener('click', function(e) {
+  if (e.target === this) closeAd();
+});
+</script>
+<!-- Popup Ad End -->
